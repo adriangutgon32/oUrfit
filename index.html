@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--
+    ================================================================================
+      PROYECTO: oUrFit - PWA DAM2B (Curso 26/27)
+      AUTOR: Adrián Gutiérrez González
+      ARCHIVO: index.html
+
+      DESCRIPCIÓN Y PROPÓSITO:
+      Aplicación PWA para organizar prendas de ropa, crear outfits
+      y guardar combinaciones favoritas.
+
+      PANTALLAS PREVISTAS:
+      1. Inicio: presentación y menú principal.
+      2. Mi armario: galería de prendas organizadas por categorías.
+      3. Añadir prenda: fotografía y características de la ropa.
+      4. Crear outfit: combinación de prendas y fotografías.
+      5. Favoritos: conjuntos guardados por el usuario.
+
+      Este archivo configura la aplicación y carga sus recursos.
+      Las pantallas se generan mediante las vistas JavaScript.
+    ================================================================================
+    -->
+
+    <title>oUrFit | Tu perchero digital</title>
+
+    <!-- ================= METADATOS DE LA APLICACIÓN ================= -->
+    <!-- Descripción, palabras clave, autor y color principal de la PWA. -->
+    <meta name="description"
+          content="oUrFit es tu armario digital. Organiza tus prendas, crea outfits y guarda tus combinaciones favoritas.">
+
+    <meta name="keywords"
+          content="oUrFit, armario digital, ropa, outfits, moda, combinaciones">
+
+    <meta name="author" content="Adrián Gutiérrez González">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#C62828">
+
+    <!-- ================= ESTILOS E IDENTIDAD VISUAL ================= -->
+    <!-- Cargamos el CSS, el manifiesto y los iconos de la aplicación. -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="manifest" href="./manifest.json">
+
+    <link rel="icon"
+          href="./imagenes/iconoAppArmario.png"
+          type="image/png">
+
+    <link rel="apple-touch-icon"
+          href="./imagenes/iconoAppArmario.png">
+
+</head>
+
+<body>
+
+    <!-- ================= CONTENEDOR RAÍZ MVC ================= -->
+    <!-- El controlador mostrará aquí las distintas pantallas. -->
+    <div id="app"></div>
+
+    <!-- ================= REGISTRO DEL SERVICE WORKER ================= -->
+    <!-- Permite gestionar la caché y el funcionamiento PWA. -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./serviceWorker.js')
+                    .then(reg => console.log(
+                        'Service Worker registrado:', reg.scope
+                    ))
+                    .catch(err => console.log(
+                        'Error al registrar Service Worker:', err
+                    ));
+            });
+        }
+    </script>
+
+    <!-- ================= CONTROLADOR PRINCIPAL MVC ================= -->
+    <!-- Carga el controlador que gestiona las vistas de la aplicación. -->
+    <script type="module"
+            src="./js/Controlador/AppController.js">
+    </script>
+
+</body>
+</html>
